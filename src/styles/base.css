@@ -1,0 +1,481 @@
+/* ============================================================
+   CEREALL – podstawy, motywy, miska, atmosfera, przejścia
+   ============================================================ */
+
+:root {
+  --font-head: 'Cereall Head', 'Bitter', Georgia, 'Times New Roman', serif;
+  --font-logo: 'Cereall Logo', 'Archivo Black', 'Arial Black', 'Helvetica Neue', sans-serif;
+  --font-body: 'Cereall Body', 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --fx-glow: 1;
+  --fx-grain: 0.7;
+  --fx-crt: 0.8;
+  --fx-wobble: 1;
+  --fx-bowl: 1;
+
+  --spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --crunch: cubic-bezier(0.2, 0.9, 0.3, 1.2);
+
+  color-scheme: dark;
+}
+
+/* ---------- Poranek: ciepły półmrok, światło lampy ---------- */
+:root,
+:root[data-app='morning'] {
+  --bg: #1b1519;
+  --bg-2: #241b20;
+  --ink: #efe3cf;
+  --ink-line: #0b0809;
+  --ink-soft: #ab9c8b;
+  --milk: #efe3cf;
+  --accent: #d9a441; /* ochra */
+  --accent-2: #c0573f; /* przygaszona czerwień */
+  --accent-3: #5f9ea0; /* zgaszony morski */
+  --accent-4: #7fa86a; /* mech */
+  --focus: #d9a441;
+  --lamp-light: rgba(255, 176, 92, 0.22);
+  --trim: #b9773a;
+  --chrome: #c9c2b8;
+  --dim: #120c10;
+
+  --bowl-a: #c96a4a;
+  --bowl-b: #8e3f2c;
+  --bowl-inside: #5a3a30;
+  --bowl-stripe: #efe3cf;
+  --bowl-dots: #5f9ea0;
+  --milk-edge: #e3d7c3;
+
+  --card: #2a2126;
+  --card-2: #33282e;
+  --door: #3a2b2a;
+  --door-panel: #251c20;
+  --track: #45363a;
+  --vignette: rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- Nocna przekąska: chłodny, niebieskawy mrok ---------- */
+:root[data-app='night'] {
+  --bg: #0d1216;
+  --bg-2: #131b21;
+  --ink: #e4e7e1;
+  --ink-line: #040607;
+  --ink-soft: #8f9c9e;
+  --milk: #dfe6e8;
+  --accent: #d9a441;
+  --accent-2: #b5523b;
+  --accent-3: #6fb7b0;
+  --accent-4: #7fa86a;
+  --focus: #6fb7b0;
+  --lamp-light: rgba(111, 183, 176, 0.16);
+  --trim: #8a6a3a;
+  --chrome: #9aa5ab;
+  --dim: #05080a;
+
+  --bowl-a: #a85a44;
+  --bowl-b: #6e2f22;
+  --bowl-inside: #3f2a26;
+  --bowl-stripe: #d9d4c8;
+  --bowl-dots: #6fb7b0;
+  --milk-edge: #c9d3d6;
+
+  --card: #172027;
+  --card-2: #1d2830;
+  --door: #1a242b;
+  --door-panel: #121a20;
+  --track: #2a363e;
+  --vignette: rgba(0, 0, 0, 0.6);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 500 16px/1.5 var(--font-body);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.6s ease, color 0.6s ease;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px dashed var(--focus);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-head);
+  line-height: 1.1;
+  margin: 0;
+}
+
+.app {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* ---------- Chipsy (przyciski) ---------- */
+.chip {
+  --r: -1deg;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 16px;
+  font: 600 16px/1.1 var(--font-body);
+  background: var(--card);
+  color: var(--ink);
+  border: 3px solid var(--ink-line);
+  border-radius: 10px 14px 9px 12px;
+  box-shadow: 4px 5px 0 var(--ink-line);
+  transform: rotate(calc(var(--r) * var(--fx-wobble)));
+  transition: transform 0.18s var(--spring), box-shadow 0.18s ease, background-color 0.2s;
+  user-select: none;
+}
+.chip:nth-child(2n) {
+  --r: 1.2deg;
+}
+.chip:nth-child(3n) {
+  --r: -0.6deg;
+}
+.chip:hover {
+  transform: translate(-1px, -2px) rotate(calc(var(--r) * -1 * var(--fx-wobble)));
+  box-shadow: 5px 6px 0 var(--ink-line);
+  background: var(--card-2);
+}
+.chip:active {
+  transform: translate(2px, 3px) scale(0.96, 0.92);
+  box-shadow: 1px 1px 0 var(--ink-line);
+}
+.chip--danger {
+  background: var(--accent-2);
+  color: #f5e9d6;
+}
+.chip--danger:hover {
+  background: #a8462f;
+}
+.chip--danger.is-armed {
+  animation: shake 0.35s ease;
+}
+.chip--ghost {
+  background: transparent;
+}
+
+@keyframes shake {
+  25% { transform: translateX(-4px) rotate(-2deg); }
+  50% { transform: translateX(4px) rotate(2deg); }
+  75% { transform: translateX(-2px); }
+}
+
+/* ---------- Hamburger ---------- */
+.hamburger {
+  position: fixed;
+  z-index: 75;
+  top: max(14px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  width: 58px;
+  height: 58px;
+  padding: 6px;
+  border: 3px solid var(--ink-line);
+  border-radius: 12px 16px 11px 14px;
+  background: var(--card);
+  box-shadow: 4px 5px 0 var(--ink-line), 0 0 calc(18px * var(--fx-glow)) rgba(217, 164, 65, 0.3);
+  transform: rotate(calc(3deg * var(--fx-wobble)));
+  transition: transform 0.25s var(--spring), box-shadow 0.2s, opacity 0.2s;
+}
+.hamburger:hover {
+  transform: rotate(calc(-3deg * var(--fx-wobble))) scale(1.06);
+}
+.hamburger:active {
+  transform: scale(0.9, 0.84);
+}
+.hamburger svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.hamburger .stick {
+  fill: none;
+  stroke: var(--trim);
+  stroke-width: 6.5;
+  stroke-linecap: round;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.35s var(--spring), opacity 0.2s;
+  filter: drop-shadow(1.5px 1.5px 0 var(--ink-line));
+}
+.hamburger .stick {
+  stroke: var(--accent);
+}
+.hamburger:hover .stick--1 { transform: rotate(-4deg); }
+.hamburger:hover .stick--3 { transform: rotate(5deg); }
+.hamburger.is-open {
+  opacity: 0;
+  pointer-events: none;
+  transform: rotate(40deg) scale(0.6);
+}
+.hamburger.is-open .stick--1 { transform: translateY(10px) rotate(42deg); }
+.hamburger.is-open .stick--2 { opacity: 0; transform: scaleX(0.2); }
+.hamburger.is-open .stick--3 { transform: translateY(-10px) rotate(-42deg); }
+
+/* ---------- Miska ---------- */
+.bowl {
+  color: var(--ink-line);
+}
+.bowl__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+svg.bowl {
+  color: var(--ink-line);
+}
+.bowl__shadow {
+  fill: rgba(42, 29, 58, 0.2);
+}
+:root[data-app='night'] .bowl__shadow {
+  fill: rgba(0, 0, 0, 0.45);
+}
+.bowl__milk {
+  transition: transform 1s var(--spring), opacity 0.6s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.bowl__flakes {
+  transition: transform 1s var(--spring);
+}
+.bowl__flake {
+  animation: flake-bob 4.6s ease-in-out infinite;
+}
+.bowl__ripple {
+  animation: ripple 3.2s ease-in-out infinite;
+  opacity: calc(0.3 + 0.5 * var(--fx-bowl));
+}
+@keyframes flake-bob {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  33% { transform: translate(calc(2px * var(--fx-bowl)), calc(-3px * var(--fx-bowl))) rotate(calc(7deg * var(--fx-bowl))); }
+  66% { transform: translate(calc(-2px * var(--fx-bowl)), calc(1.5px * var(--fx-bowl))) rotate(calc(-5deg * var(--fx-bowl))); }
+}
+@keyframes ripple {
+  0%, 100% { transform: translateX(-6px); }
+  50% { transform: translateX(8px); }
+}
+
+.bowl--bounce .bowl__flakes {
+  animation: flakes-jump 0.5s var(--crunch);
+}
+@keyframes flakes-jump {
+  0% { transform: translateY(0); }
+  30% { transform: translateY(calc(-10px - 6px * var(--fx-bowl))); }
+  60% { transform: translateY(2px); }
+  100% { transform: translateY(0); }
+}
+div.bowl--bounce > svg {
+  animation: bowl-squash 0.45s var(--crunch);
+  transform-origin: 50% 90%;
+}
+@keyframes bowl-squash {
+  30% { transform: scale(1.05, 0.93); }
+  60% { transform: scale(0.98, 1.03); }
+}
+.bowl--slosh .bowl__milk {
+  animation: slosh 0.9s ease-in-out;
+}
+@keyframes slosh {
+  20% { transform: rotate(5deg) translateY(-2px); }
+  45% { transform: rotate(-4deg); }
+  70% { transform: rotate(2deg); }
+}
+.bowl__heart {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.bowl--heart .bowl__heart {
+  animation: heart-pop 0.9s var(--spring);
+}
+@keyframes heart-pop {
+  0% { opacity: 0; transform: translateY(20px) scale(0.3); }
+  35% { opacity: 1; transform: translateY(-28px) scale(1.35); }
+  70% { opacity: 1; transform: translateY(-44px) scale(1); }
+  100% { opacity: 0; transform: translateY(-60px) scale(0.9); }
+}
+.bowl__splash circle {
+  opacity: 0;
+}
+.bowl--splash .bowl__splash circle {
+  animation: splash 0.7s ease-out;
+}
+@keyframes splash {
+  0% { opacity: 1; transform: translate(0, 16px) scale(0.4); }
+  50% { opacity: 1; transform: translate(var(--dx), -26px) scale(1); }
+  100% { opacity: 0; transform: translate(calc(var(--dx) * 1.6), 4px) scale(0.6); }
+}
+
+/* ---------- Atmosfera ---------- */
+.atmo {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+}
+.atmo__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 45%, transparent 55%, var(--vignette) 100%);
+}
+.atmo__grain {
+  position: absolute;
+  inset: -50%;
+  opacity: calc(var(--fx-grain) * 0.12);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.1 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 0.9s steps(5) infinite;
+  mix-blend-mode: screen;
+  filter: invert(1);
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-1%, 4%); }
+  80% { transform: translate(4%, 1%); }
+  100% { transform: translate(0, 0); }
+}
+.atmo__crumbs span {
+  position: absolute;
+  bottom: -12px;
+  border-radius: 45% 55% 40% 60%;
+  border: 1.5px solid var(--ink-line);
+  opacity: calc(0.08 + 0.2 * var(--fx-bowl));
+  animation: crumb-float linear infinite;
+}
+@keyframes crumb-float {
+  from { transform: translateY(0) rotate(0deg); }
+  to { transform: translateY(-112vh) rotate(540deg); }
+}
+
+/* ---------- Fala mleka ---------- */
+.milkwave {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  pointer-events: none;
+  overflow: hidden;
+}
+.milkwave__body {
+  position: absolute;
+  left: -5%;
+  width: 110%;
+  top: 100vh;
+  height: 166vh;
+  display: flex;
+  flex-direction: column;
+  animation: wave-up 1.25s cubic-bezier(0.55, 0.05, 0.35, 1) forwards;
+}
+.milkwave__edge {
+  display: block;
+  width: 100%;
+  height: 12vh;
+  flex: none;
+}
+.milkwave__edge {
+  overflow: visible;
+}
+.milkwave__edge .fill {
+  fill: var(--milk);
+}
+.milkwave__edge .line {
+  fill: none;
+  stroke: var(--ink-line);
+  stroke-width: 5;
+  vector-effect: non-scaling-stroke;
+}
+.milkwave__edge--top {
+  margin-bottom: -2px;
+  animation: edge-slosh 0.6s ease-in-out infinite alternate;
+}
+.milkwave__edge--bottom {
+  margin-top: -2px;
+}
+.milkwave__fill {
+  position: relative;
+  flex: 1;
+  background: linear-gradient(180deg, var(--milk) 0%, #f7f0e4 40%, var(--milk) 100%);
+}
+.milkwave__fill i {
+  position: absolute;
+  top: 40%;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px solid rgba(42, 29, 58, 0.15);
+  background: rgba(255, 255, 255, 0.8);
+  animation: bubble 1.2s ease-out infinite;
+}
+.milkwave__fill i:nth-child(odd) {
+  width: 16px;
+  height: 16px;
+  top: 55%;
+}
+@keyframes wave-up {
+  from { transform: translateY(0); }
+  to { transform: translateY(-292vh); }
+}
+@keyframes edge-slosh {
+  from { transform: scaleY(0.85) translateX(-1%); }
+  to { transform: scaleY(1.15) translateX(1%); }
+}
+@keyframes bubble {
+  from { transform: translateY(0) scale(0.8); }
+  to { transform: translateY(-120px) scale(1.1); opacity: 0; }
+}
+
+.sp-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ---------- Ograniczony ruch ---------- */
+:root[data-motion='reduced'] *,
+:root[data-motion='reduced'] *::before,
+:root[data-motion='reduced'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.12s !important;
+}
+:root[data-motion='reduced'] .milkwave__body {
+  animation-duration: 0.45s !important;
+}
+:root[data-motion='reduced'] .atmo__crumbs {
+  display: none;
+}

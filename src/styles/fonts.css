@@ -1,0 +1,25 @@
+/* Kroje hostowane razem z aplikacją (licencja OFL, pliki w /public/fonts).
+   Podzbiór: łacina + łacina rozszerzona, czyli pełne polskie znaki: ąćęłńóśźż ĄĆĘŁŃÓŚŹŻ.
+   Bez zależności od Google Fonts – działa tak samo na iPhonie, offline i w PWA. */
+
+@font-face {
+  font-family: 'Cereall Head';
+  src: url('/fonts/bitter.woff') format('woff');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cereall Logo';
+  src: url('/fonts/archivo-black.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cereall Body';
+  src: url('/fonts/dmsans.woff') format('woff');
+  font-weight: 100 1000;
+  font-style: normal;
+  font-display: swap;
+}
